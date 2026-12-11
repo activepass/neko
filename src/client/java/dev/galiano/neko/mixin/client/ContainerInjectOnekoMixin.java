@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(AbstractContainerScreen.class)
 public abstract class ContainerInjectOnekoMixin {
     @Inject(at = @At("TAIL"), method = "extractContents")
-    private void renderNeko(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta, CallbackInfo info) {
-        Oneko.render(graphics, mouseX, mouseY, delta);
+    private void renderNeko(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        Oneko.render(graphics);
     }
 }

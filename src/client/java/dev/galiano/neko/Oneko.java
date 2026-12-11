@@ -4,7 +4,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.util.Util;
@@ -163,16 +163,16 @@ public class Oneko implements ClientModInitializer {
 		posY = Math.min(Math.max(bound, posY), Minecraft.getInstance().getWindow().getGuiScaledHeight() - bound);
 	}
 
-	public static void render(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta) {
+	public static void render(GuiGraphicsExtractor extractor) {
 		if (Util.getMillis() - lastFrame > 100) {
 			lastFrame = Util.getMillis();
-			update_neko(mouseX, mouseY);
+			update_neko(extractor.mouseX(), extractor.mouseY());
 		}
 
 		extractor.pose().pushMatrix();
 		extractor.pose().translate(-SPRITE_CENTRE * manager.instance.scale(), -SPRITE_CENTRE * manager.instance.scale());
 		extractor.blit(
-			RenderPipelines.GUI_TEXTURED,
+			GuiPipeline.TEXTURED,
 			NEKO_TEXTURE,
 			posX,
 			posY,
